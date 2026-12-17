@@ -9,7 +9,7 @@ window.SITE = {
   contato: {
     // E-mail que recebe o formulário (FormSubmit: o 1º envio pede ativação nesse e-mail).
     // Se ficar vazio, o formulário abre o WhatsApp com a mensagem preenchida.
-    email: "contato@padariarealgrandeza.com",
+    email: "contato@padariarealgrandeza.com.br",
     // Opcional: chave do Web3Forms (https://web3forms.com). Se vazio, usa FormSubmit.
     web3formsChave: "",
     assunto: "Novo contato pelo site Real Grandeza",
