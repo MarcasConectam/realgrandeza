@@ -105,6 +105,7 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 .apoio { font-size: clamp(16px, 1.3vw, 20px); margin: 0; }
 .destaque { font-family: var(--fonte-titulo); font-size: clamp(24px, 2.8vw, 42px); line-height: 1.2; color: var(--texto); margin: 0 0 .6em; }
 .destaque:last-child { margin: 0; }
+.momento--direita .destaque { max-width: 10.5em; text-wrap: balance; }
 .cine-dica {
   position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
   display: grid; justify-items: center; gap: 8px; font: 13px var(--fonte-maquina); letter-spacing: .12em; opacity: .7;
