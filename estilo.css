@@ -1,6 +1,6 @@
 
 /* ── Tokens: ajuste pela identidade visual do cliente ───────────────────── */
-@font-face { font-family: "Rosemartin"; src: url("assets/fontes/rosemartin.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Gilda Display"; src: url("assets/fontes/gilda-display.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Elegant Typewriter"; src: url("assets/fontes/elegant-typewriter.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Elegant Typewriter"; src: url("assets/fontes/elegant-typewriter-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "Creato Display"; src: url("assets/fontes/creato-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
@@ -21,7 +21,7 @@
   --painel: rgb(42 23 15 / 0.62);
   --mistura: lighten;        /* o fundo escuro das imagens some; só o assunto (mais claro) aparece */
 
-  --fonte-titulo: "Rosemartin", Georgia, serif;
+  --fonte-titulo: "Gilda Display", Georgia, serif;
   --fonte-maquina: "Elegant Typewriter", "Courier New", monospace;
   --fonte-texto: "Creato Display", system-ui, sans-serif;
 
@@ -105,7 +105,6 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 .apoio { font-size: clamp(16px, 1.3vw, 20px); margin: 0; }
 .destaque { font-family: var(--fonte-titulo); font-size: clamp(24px, 2.8vw, 42px); line-height: 1.2; color: var(--texto); margin: 0 0 .6em; }
 .destaque:last-child { margin: 0; }
-.momento--direita .destaque { max-width: 10.5em; text-wrap: balance; }
 .cine-dica {
   position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
   display: grid; justify-items: center; gap: 8px; font: 13px var(--fonte-maquina); letter-spacing: .12em; opacity: .7;
@@ -253,7 +252,7 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 .momento--centro .botoes { justify-content: center; }
 .botao--contorno { background: transparent; color: var(--texto); border: 1px solid color-mix(in srgb, var(--acento) 70%, transparent); }
 .botao--contorno:hover { background: rgb(215 160 72 / .12); }
-.botao:focus-visible, .abas button:focus-visible, .menu a:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+.botao:focus-visible, .menu a:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
 
 /* Clássicos: três pães, cada um com sua arte dissolvida */
 .classicos { width: 100%; max-width: var(--largura); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
@@ -268,16 +267,38 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 .classico p { font-family: var(--fonte-maquina); color: var(--acento); margin: 0; }
 @media (max-width: 860px) { .classicos { grid-template-columns: 1fr; max-width: 520px; } }
 
-/* Cardápio com abas */
-.secao-grade--cardapio { grid-template-columns: 1fr minmax(0, 640px); }
-.abas { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 22px; }
-.abas button {
-  font: 500 14px/1 var(--fonte-texto); color: var(--texto); background: transparent; cursor: pointer;
+/* Página do cardápio */
+.cardapio-abertura { min-height: 78vh; padding-bottom: 8vh; }
+.cardapio-abertura h1 { font-size: clamp(40px, 5.4vw, 84px); }
+.cardapio-abertura .botoes { margin-top: 8px; }
+.cardapio-atalhos {
+  position: sticky; top: var(--topo-h, 76px); z-index: 40;
+  padding: 10px var(--gutter);
+  background: rgb(42 23 15 / .78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-block: 1px solid var(--linha);
+}
+.atalhos-trilho { max-width: var(--largura); margin: 0 auto; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.atalhos-trilho::-webkit-scrollbar { display: none; }
+.atalhos-trilho a {
+  flex: none; font: 500 14px/1 var(--fonte-texto); color: var(--texto); text-decoration: none;
   border: 1px solid var(--linha); border-radius: 999px; padding: 10px 16px; transition: background .3s, border-color .3s, color .3s;
 }
-.abas button[aria-selected="true"] { background: var(--acento); border-color: var(--acento); color: var(--acento-texto); }
-.cardapio-lista { max-height: min(62vh, 620px); overflow-y: auto; padding-right: 8px; scrollbar-width: thin; scrollbar-color: var(--acento) transparent; }
-.cardapio-grupo + .cardapio-grupo { margin-top: 26px; }
+.atalhos-trilho a:hover { border-color: color-mix(in srgb, var(--acento) 60%, transparent); }
+.atalhos-trilho a.ativo { background: var(--acento); border-color: var(--acento); color: var(--acento-texto); }
+.atalhos-trilho a:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+.cardapio-completo { display: grid; gap: clamp(20px, 3vw, 36px); padding: clamp(32px, 6vh, 64px) var(--gutter) 0; }
+.cardapio-parte { width: 100%; max-width: var(--largura); margin: 0 auto; scroll-margin-top: calc(var(--topo-h, 76px) + 72px); }
+.cardapio-parte h2 { margin-bottom: .6em; }
+.cardapio-grupos { columns: 2 340px; column-gap: clamp(28px, 4vw, 56px); }
+.cardapio-grupos .cardapio-grupo { break-inside: avoid; margin-bottom: 28px; }
+.cardapio-grupos .cardapio-grupo:last-child { margin-bottom: 0; }
+.cardapio-grupos:has(> .cardapio-grupo:only-child) { columns: auto; }
+.cardapio-grupo:only-child ul { columns: 2 340px; column-gap: clamp(28px, 4vw, 56px); }
+.cardapio-grupo:only-child li { break-inside: avoid; }
+.cardapio-fim { min-height: auto; padding: 14vh var(--gutter); justify-items: center; text-align: center; }
+.cardapio-fim .painel { max-width: 640px; }
+.cardapio-fim .botoes { justify-content: center; }
+.menu a[aria-current="page"] { opacity: 1; color: var(--acento); }
 .cardapio-grupo h3 { font: 15px var(--fonte-maquina); color: var(--acento); letter-spacing: .04em; margin: 0 0 10px; }
 .cardapio-grupo ul { list-style: none; margin: 0; padding: 0; }
 .cardapio-grupo li { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 12px 0; border-bottom: 1px solid var(--linha); }
@@ -318,8 +339,6 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 
 /* Celular: correções */
 @media (max-width: 860px) {
-  .secao-grade--cardapio { grid-template-columns: 1fr; }
   .momento--centro { left: var(--gutter); right: var(--gutter); width: auto; transform: translateY(24px); }
   .momento--centro.ativo { transform: none; }
-  .cardapio-lista { max-height: 70vh; }
 }

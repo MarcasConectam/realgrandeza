@@ -109,7 +109,7 @@ window.CARDAPIO = [
           { nome: "Café com leite", desc: "Clássico de café da manhã da Grandeza.", preco: "" },
           { nome: "Pingado", desc: "Padaria de verdade precisa ter.", preco: "" },
           { nome: "Cappuccino", desc: "Cremoso, saboroso e perfeito para acompanhar um pão na chapa.", preco: "" },
-          { nome: "Chocolate quente", desc: "Quentinho, cremoso e aconchegante.", preco: "" },
+          { nome: "Chocolate quente", desc: "Cremoso e aconchegante.", preco: "" },
         ],
       },
     ],

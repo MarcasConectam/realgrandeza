@@ -14,7 +14,7 @@
   <meta property="og:locale" content="pt_BR">
   <meta name="theme-color" content="#4F2C1D">
   <link rel="icon" type="image/png" href="assets/logo/simbolo-dourado.png">
-  <link rel="preload" as="font" type="font/woff2" href="assets/fontes/rosemartin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fontes/gilda-display.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fontes/creato-regular.woff2" crossorigin>
   <link rel="preload" as="image" href="assets/frames/desktop/f_0001.webp">
   <link rel="stylesheet" href="estilo.css">
@@ -28,6 +28,7 @@
     "image": "https://padariarealgrandeza.com/assets/og.jpg",
     "slogan": "A base do nosso pão é a mesma desde 1978",
     "foundingDate": "1978",
+    "hasMenu": "https://padariarealgrandeza.com/cardapio/",
     "telephone": "+55 27 99797-3745",
     "servesCuisine": ["Padaria", "Lanchonete", "Brasileira"],
     "address": {
@@ -55,7 +56,7 @@
   <nav class="menu" aria-label="Seções">
     <a href="#historia">História</a>
     <a href="#classicos">Clássicos</a>
-    <a href="#cardapio">Cardápio</a>
+    <a href="/cardapio/">Cardápio</a>
     <a href="#visite">Visite</a>
     <a href="#contato" class="menu-cta">Fale com a gente</a>
   </nav>
@@ -76,16 +77,11 @@
           <p class="apoio">Clássicos da cidade, forno a forno.</p>
         </div>
       </div>
-      <div class="momento momento--direita" data-de="0.36" data-ate="0.66">
-        <div class="painel painel--vidro">
-          <p class="destaque">A primeira fornada sai às 5h30.</p>
-        </div>
-      </div>
       <div class="momento momento--centro" data-de="0.74" data-ate="1">
         <div class="painel painel--vidro">
           <p class="destaque">Saboreie a fornada das 5h30.</p>
           <div class="botoes">
-            <a href="#cardapio" class="botao">Ver cardápio</a>
+            <a href="/cardapio/" class="botao">Ver cardápio</a>
             <a href="#" class="botao botao--contorno" data-whats>Falar no WhatsApp</a>
           </div>
         </div>
@@ -141,26 +137,13 @@
     </div>
   </section>
 
-  <!-- 03 CARDÁPIO -->
-  <section id="cardapio" class="secao">
-    <img class="arte arte--esquerda" src="assets/img/cardapio.webp" alt="" loading="lazy">
-    <div class="secao-grade secao-grade--direita secao-grade--cardapio">
-      <div class="painel revelar">
-        <span class="rotulo">03 · Cardápio</span>
-        <h2>Da chapa ao almoço.</h2>
-        <div class="abas" role="tablist" aria-label="Partes do cardápio"></div>
-        <div class="cardapio-lista"></div>
-        <p class="nota">Peça no balcão ou chame no WhatsApp para saber o bolo do dia.</p>
-      </div>
-    </div>
-  </section>
 
-  <!-- 04 NO BALCÃO -->
+  <!-- 03 NO BALCÃO -->
   <section id="balcao" class="secao">
     <img class="arte arte--direita" src="assets/img/balcao.webp" alt="" loading="lazy">
     <div class="secao-grade">
       <div class="painel revelar">
-        <span class="rotulo">04 · No balcão</span>
+        <span class="rotulo">03 · No balcão</span>
         <h2>Serviço que coroa a tradição.</h2>
         <p>A coroa do nosso símbolo não é status. É o mérito do serviço bem-feito, todo dia, de quem serve para quem é servido.</p>
         <ul class="valores">
@@ -175,12 +158,12 @@
     </div>
   </section>
 
-  <!-- 05 VISITE -->
+  <!-- 04 VISITE -->
   <section id="visite" class="secao">
     <img class="arte arte--esquerda arte--foto" src="assets/img/salao.webp" alt="O salão da Real Grandeza, com boxes estofados e mesas de vidro" loading="lazy">
     <div class="secao-grade secao-grade--direita">
       <div class="painel revelar">
-        <span class="rotulo">05 · Visite</span>
+        <span class="rotulo">04 · Visite</span>
         <h2>No Centro de Linhares.</h2>
         <address class="endereco">
           Av. Gov. Santos Neves, 525<br>
@@ -204,11 +187,11 @@
     </div>
   </section>
 
-  <!-- 06 CONTATO -->
+  <!-- 05 CONTATO -->
   <section id="contato" class="secao secao--contato">
     <img class="arte arte--fundo arte--suave" src="assets/img/contato.webp" alt="" loading="lazy">
     <div class="painel painel--form revelar">
-      <span class="rotulo">06 · Contato</span>
+      <span class="rotulo">05 · Contato</span>
       <h2>Fale com a gente.</h2>
       <p>Encomendas, dúvidas sobre o cardápio ou um recado para o balcão. Respondemos no horário da padaria.</p>
       <form class="form" novalidate>
@@ -254,7 +237,6 @@
 </a>
 
 <script src="config.js"></script>
-<script src="cardapio.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

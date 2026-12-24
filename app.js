@@ -137,42 +137,46 @@
     });
   }
 
-  /* ── Cardápio em abas (dados em cardapio.js) ─────────────────────────── */
-  const abas = document.querySelector(".abas");
-  const lista = document.querySelector(".cardapio-lista");
+  /* ── Página do cardápio (dados em cardapio.js) ──────────────────────── */
+  const completo = document.querySelector(".cardapio-completo");
+  const atalhos = document.querySelector(".cardapio-atalhos");
   const C = window.CARDAPIO || [];
-  if (abas && lista && C.length) {
+  if (completo && C.length) {
     const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-    const mostrar = (id) => {
-      const parte = C.find((p) => p.id === id) || C[0];
-      abas.querySelectorAll("button").forEach((b) => {
-        const sel = b.dataset.id === parte.id;
-        b.setAttribute("aria-selected", sel); b.tabIndex = sel ? 0 : -1;
+    completo.innerHTML = C.map((p, n) => `
+      <section class="cardapio-parte" id="${esc(p.id)}" aria-labelledby="t-${esc(p.id)}">
+        <div class="painel revelar">
+          <span class="rotulo">${String(n + 1).padStart(2, "0")} · Cardápio</span>
+          <h2 id="t-${esc(p.id)}">${esc(p.nome)}</h2>
+          <div class="cardapio-grupos">${p.grupos.map((g) => `
+            <div class="cardapio-grupo">
+              <h3>${esc(g.titulo)}</h3>
+              <ul>${g.itens.map((i) => `
+                <li>
+                  <span class="item-nome">${i.cod ? `<span class="item-cod">${esc(i.cod)}</span>` : ""}${esc(i.nome)}</span>
+                  ${i.preco ? `<span class="item-preco">${esc(i.preco)}</span>` : ""}
+                  ${i.desc ? `<span class="item-desc">${esc(i.desc)}</span>` : ""}
+                </li>`).join("")}
+              </ul>
+            </div>`).join("")}
+          </div>
+        </div>
+      </section>`).join("");
+    completo.querySelectorAll(".revelar").forEach((el) => io.observe(el));
+
+    if (atalhos) {
+      atalhos.innerHTML = `<div class="atalhos-trilho">${C.map((p) => `<a href="#${esc(p.id)}">${esc(p.nome)}</a>`).join("")}</div>`;
+      const links = [...atalhos.querySelectorAll("a")];
+      const marcar = (id) => links.forEach((a) => {
+        const sel = a.getAttribute("href") === `#${id}`;
+        a.classList.toggle("ativo", sel);
+        if (sel) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
       });
-      lista.innerHTML = parte.grupos.map((g) => `
-        <div class="cardapio-grupo">
-          <h3>${esc(g.titulo)}</h3>
-          <ul>${g.itens.map((i) => `
-            <li>
-              <span class="item-nome">${i.cod ? `<span class="item-cod">${esc(i.cod)}</span>` : ""}${esc(i.nome)}</span>
-              ${i.preco ? `<span class="item-preco">${esc(i.preco)}</span>` : ""}
-              ${i.desc ? `<span class="item-desc">${esc(i.desc)}</span>` : ""}
-            </li>`).join("")}
-          </ul>
-        </div>`).join("");
-      lista.scrollTop = 0;
-    };
-    abas.innerHTML = C.map((p) => `<button type="button" role="tab" data-id="${esc(p.id)}" aria-controls="cardapio-lista">${esc(p.nome)}</button>`).join("");
-    lista.id = "cardapio-lista"; lista.setAttribute("role", "tabpanel");
-    abas.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) mostrar(b.dataset.id); });
-    abas.addEventListener("keydown", (e) => {
-      if (!["ArrowRight", "ArrowLeft"].includes(e.key)) return;
-      const bs = [...abas.querySelectorAll("button")];
-      const i = bs.indexOf(document.activeElement);
-      const prox = bs[(i + (e.key === "ArrowRight" ? 1 : -1) + bs.length) % bs.length];
-      prox.focus(); mostrar(prox.dataset.id);
-    });
-    mostrar(C[0].id);
+      const vis = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && marcar(e.target.id)),
+        { rootMargin: "-45% 0px -50% 0px" });
+      completo.querySelectorAll(".cardapio-parte").forEach((s) => vis.observe(s));
+    }
+    if (topo) document.documentElement.style.setProperty("--topo-h", `${topo.offsetHeight}px`);
   }
 
   /* ── Formulário → e-mail ──────────────────────────────────────────────── */
